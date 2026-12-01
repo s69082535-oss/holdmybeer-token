@@ -1,50 +1,124 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "format": "holdmybeer-static-bytecode-audit-v1",
+  "auditDate": "2026-12-01",
   "entity": {
     "name": "HOLDMYBEER",
     "symbol": "HMB",
+    "slogan": "WHEN LOGIC FAILS, WE RIDE",
     "network": "Polygon PoS",
     "chainId": 137,
+    "caip19AssetId": "eip155:137/erc20:0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c",
     "contractAddress": "0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c",
+    "standard": "ERC-20",
     "decimals": 18,
-    "totalSupply": "1000000000000000000000000000000000",
-    "totalSupplyFormatted": "1,000,000,000,000,000"
+    "totalSupplyBaseUnits": "1000000000000000000000000000000000",
+    "totalSupplyFormatted": "1,000,000,000,000,000",
+    "mintedAtGenesisPercentage": 100
   },
-  "audit": {
-    "compiler": "solc 0.7.4+commit.3f05b770",
-    "framework": "OpenZeppelin SafeMath / Standard ERC-20",
-    "verificationStatusOnExplorer": "Unverified (Metadata Lost)",
-    "publicEvidenceRepository": "https://github.com/s69082535-oss/holdmybeer-token",
-    "securityParameters": {
+  "bytecodeAudit": {
+    "methodology": "Static EVM bytecode disassembly & 4-byte dispatcher selector verification via eth_getCode on Polygon PoS (Chain ID 137)",
+    "compilerTarget": "solc 0.7.4+commit.3f05b770",
+    "mathLibrary": "OpenZeppelin SafeMath",
+    "explorerVerificationStatus": "Unverified (Original compiler metadata JSON lost during deployment)",
+    "securityGuarantees": {
+      "isAutonomousNoAdmin": true,
+      "hasOwnable": false,
       "hasMintFunction": false,
       "hasBlacklist": false,
       "hasPausable": false,
-      "hasSelfDestruct": false,
-      "hasCustomFeeOnTransfer": false,
+      "hasSelfDestructOpcode": false,
+      "hasHiddenTransferTax": false,
+      "buyTaxPercentage": 0,
+      "sellTaxPercentage": 0,
       "transferTaxPercentage": 0
     },
-    "functionSelectors": [
-      { "selector": "0x06fdde03", "signature": "name()" },
-      { "selector": "0x095ea7b3", "signature": "approve(address,uint256)" },
-      { "selector": "0x18160ddd", "signature": "totalSupply()" },
-      { "selector": "0x23b872dd", "signature": "transferFrom(address,address,uint256)" },
-      { "selector": "0x313ce567", "signature": "decimals()" },
-      { "selector": "0x39509351", "signature": "increaseAllowance(address,uint256)" },
-      { "selector": "0x70a08231", "signature": "balanceOf(address)" },
-      { "selector": "0x95d89b41", "signature": "symbol()" },
-      { "selector": "0xa457c2d7", "signature": "decreaseAllowance(address,uint256)" },
-      { "selector": "0xa9059cbb", "signature": "transfer(address,uint256)" },
-      { "selector": "0xdd62ed3e", "signature": "allowance(address,address)" }
+    "dispatcherFunctionCount": 9,
+    "presentFunctionSelectors": [
+      {
+        "selector": "0x06fdde03",
+        "signature": "name()",
+        "category": "ERC-20 Optional Metadata"
+      },
+      {
+        "selector": "0x95d89b41",
+        "signature": "symbol()",
+        "category": "ERC-20 Optional Metadata"
+      },
+      {
+        "selector": "0x313ce567",
+        "signature": "decimals()",
+        "category": "ERC-20 Optional Metadata"
+      },
+      {
+        "selector": "0x18160ddd",
+        "signature": "totalSupply()",
+        "category": "ERC-20 Core"
+      },
+      {
+        "selector": "0x70a08231",
+        "signature": "balanceOf(address)",
+        "category": "ERC-20 Core"
+      },
+      {
+        "selector": "0xa9059cbb",
+        "signature": "transfer(address,uint256)",
+        "category": "ERC-20 Core (0% fee confirmed)"
+      },
+      {
+        "selector": "0xdd62ed3e",
+        "signature": "allowance(address,address)",
+        "category": "ERC-20 Core"
+      },
+      {
+        "selector": "0x095ea7b3",
+        "signature": "approve(address,uint256)",
+        "category": "ERC-20 Core"
+      },
+      {
+        "selector": "0x23b872dd",
+        "signature": "transferFrom(address,address,uint256)",
+        "category": "ERC-20 Core (0% fee confirmed)"
+      }
+    ],
+    "verifiedAbsentRiskSelectors": [
+      { "selector": "0x40c10f19", "signature": "mint(address,uint256)", "present": false },
+      { "selector": "0xa0712d68", "signature": "mint(uint256)", "present": false },
+      { "selector": "0x8da5cb5b", "signature": "owner()", "present": false },
+      { "selector": "0xf2fde38b", "signature": "transferOwnership(address)", "present": false },
+      { "selector": "0x8456cb59", "signature": "pause()", "present": false },
+      { "selector": "0x3f4ba83a", "signature": "unpause()", "present": false },
+      { "selector": "0x0ecb93c0", "signature": "addBlackList(address)", "present": false },
+      { "selector": "0xf9f92be4", "signature": "blacklist(address)", "present": false }
     ]
   },
-  "distribution": {
-    "model": "Two-pillar: Market Liquidity & 20 Holder Airdrops",
-    "airdropCampaign": {
-      "totalRoundsPlanned": 20,
-      "currentRound": 1,
-      "round1Pool": "20000000000",
-      "round1Threshold": "200000000",
-      "round1Status": "Phase 1: Awaiting 100 Qualified Wallets"
+  "tokenomics": {
+    "distributionModel": "Dual Distribution Engine",
+    "initialDexLiquidityPercentage": 0.0003,
+    "distributionReservePercentage": 99.9997,
+    "pillars": [
+      "Market Liquidity Contour: gradual organic liquidity additions to QuickSwap (HMB/USDT, HMB/POL) aligned with real demand.",
+      "Community Contour: 20 sequential pure on-chain holder airdrop rounds with zero KYC and zero social tasks."
+    ],
+    "activeAirdrop": {
+      "round": 1,
+      "totalPlannedRounds": 20,
+      "name": "The Double Sieve",
+      "status": "Phase 1: Monitoring 100 qualified wallets holding >= 200,000,000 HMB",
+      "poolHMB": "20000000000",
+      "qualificationThresholdHMB": "200000000",
+      "winnersCount": 100,
+      "holdTimerDaysAfterActivation": 10,
+      "kycRequired": false,
+      "socialTasksRequired": false
     }
+  },
+  "canonicalResources": {
+    "website": "https://s69082535-oss.github.io/holdmybeer-token/",
+    "auditPage": "https://s69082535-oss.github.io/holdmybeer-token/audit/",
+    "airdropsHub": "https://s69082535-oss.github.io/holdmybeer-token/airdrops/",
+    "githubRepository": "https://github.com/s69082535-oss/holdmybeer-token",
+    "polygonscan": "https://polygonscan.com/token/0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c",
+    "quickswapUsdtPair": "https://dapp.quickswap.exchange/swap?type=best&from=0xc2132D05D31c914a87C6611C10748AEb04B58e8F&to=0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c&chainId=137",
+    "officialX": "https://x.com/HmbToken72656"
   }
 }

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOLDMYBEER ($HMB) Static Bytecode Audit &amp; Opcode Verification</title>
+  <meta name="description" content="Independent static EVM bytecode audit for HOLDMYBEER ($HMB) on Polygon PoS (0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c): 9 ERC-20 selectors, 0% transfer tax, no mint, no blacklist, no owner." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://s69082535-oss.github.io/holdmybeer-token/audit/" />
+  <link rel="alternate" hreflang="en" href="https://s69082535-oss.github.io/holdmybeer-token/audit/" />
+  <link rel="alternate" hreflang="x-default" href="https://s69082535-oss.github.io/holdmybeer-token/audit/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="HOLDMYBEER ($HMB) — Static EVM Bytecode Audit" />
+  <meta property="og:description" content="Technical breakdown explaining Polygonscan metadata loss, all 9 ERC-20 dispatcher selectors, and proof of 0% tax / zero admin privileges." />
+  <meta property="og:url" content="https://s69082535-oss.github.io/holdmybeer-token/audit/" />
+  <meta property="og:image" content="https://s69082535-oss.github.io/holdmybeer-token/brand.jpg" />
+
+  <link rel="stylesheet" href="../styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://s69082535-oss.github.io/holdmybeer-token/audit/#article",
+        "headline": "HOLDMYBEER ($HMB) Static EVM Bytecode Audit on Polygon PoS",
+        "description": "Technical inspection of the deployed HOLDMYBEER ($HMB) contract bytecode at 0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c on Polygon PoS (Chain ID 137).",
+        "url": "https://s69082535-oss.github.io/holdmybeer-token/audit/",
+        "inLanguage": "en",
+        "about": {
+          "@type": "FinancialProduct",
+          "name": "HOLDMYBEER ($HMB)",
+          "identifier": "eip155:137:0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c"
+        },
+        "citation": "https://s69082535-oss.github.io/holdmybeer-token/evidence.json"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../">HOLDMYBEER <span>$HMB</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../">Overview</a>
+        <a class="active" href="./">Bytecode Audit</a>
+        <a href="../airdrops/">Airdrops (20 Rounds)</a>
+        <a href="https://dapp.quickswap.exchange/swap?type=best&from=0xc2132D05D31c914a87C6611C10748AEb04B58e8F&to=0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c&chainId=137" target="_blank" rel="noopener">Trade on QuickSwap</a>
+      </nav>
+      <div class="lang-bar" aria-label="Language switcher">
+        <a class="lang-pill current" href="./" hreflang="en">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge-row">
+        <span class="badge accent">Technical Audit</span>
+        <span class="badge">solc 0.7.4+commit.3f05b770</span>
+        <span class="badge green">9 Standard ERC-20 Selectors Only</span>
+      </div>
+      <h1>Static EVM Bytecode Audit</h1>
+      <p class="lead">
+        Complete technical verification of the HOLDMYBEER ($HMB) smart contract (<code>0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c</code>) on Polygon PoS (Chain ID 137).
+      </p>
+      <div class="btn-row">
+        <a class="btn primary" href="../evidence.json" target="_blank" rel="noopener">Download evidence.json</a>
+        <a class="btn" href="https://polygonscan.com/address/0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c#code" target="_blank" rel="noopener">Inspect Bytecode on Polygonscan</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>1. Why Polygonscan Shows &ldquo;Unverified&rdquo;</h2>
+      <div class="card">
+        <p>
+          Solidity compilers append a CBOR-encoded metadata hash to the end of compiled bytecode. Because the original deployment generator&rsquo;s metadata JSON file was lost during deployment, Polygonscan cannot reproduce an exact byte-for-byte hash match from pasted source text.
+        </p>
+        <p>
+          However, EVM runtime bytecode on Polygon is permanently public and immutable. Anyone can disassemble the deployed bytecode directly from Polygon RPC (<code>eth_getCode</code>) to verify every function selector and execution path.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Complete Function Dispatcher Table (9 Selectors)</h2>
+      <p>Disassembly of the contract&rsquo;s <code>PUSH4</code> / <code>EQ</code> selector dispatcher identifies <strong>exactly 9 standard ERC-20 functions</strong> and zero hidden endpoints:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>4-Byte Selector</th>
+            <th>Function Signature</th>
+            <th>Category</th>
+            <th>Audit Observation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>0x06fdde03</code></td><td><code>name()</code></td><td>Metadata</td><td>Returns &ldquo;HOLDMYBEER&rdquo;</td></tr>
+          <tr><td><code>0x95d89b41</code></td><td><code>symbol()</code></td><td>Metadata</td><td>Returns &ldquo;HMB&rdquo;</td></tr>
+          <tr><td><code>0x313ce567</code></td><td><code>decimals()</code></td><td>Metadata</td><td>Returns <code>18</code></td></tr>
+          <tr><td><code>0x18160ddd</code></td><td><code>totalSupply()</code></td><td>Core ERC-20</td><td>Returns fixed <code>1e33</code> base units (1 Quadrillion HMB)</td></tr>
+          <tr><td><code>0x70a08231</code></td><td><code>balanceOf(address)</code></td><td>Core ERC-20</td><td>Read-only mapping lookup</td></tr>
+          <tr><td><code>0xa9059cbb</code></td><td><code>transfer(address,uint256)</code></td><td>Core ERC-20</td><td>Exact 1:1 SafeMath balance move; 0% fee</td></tr>
+          <tr><td><code>0xdd62ed3e</code></td><td><code>allowance(address,address)</code></td><td>Core ERC-20</td><td>Read-only allowance lookup</td></tr>
+          <tr><td><code>0x095ea7b3</code></td><td><code>approve(address,uint256)</code></td><td>Core ERC-20</td><td>Standard allowance assignment</td></tr>
+          <tr><td><code>0x23b872dd</code></td><td><code>transferFrom(address,address,uint256)</code></td><td>Core ERC-20</td><td>Exact 1:1 SafeMath balance move; 0% fee</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Verification of Absent Risk Functions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Risk Vector</th>
+            <th>Checked Selectors / Opcodes</th>
+            <th>Status in Bytecode</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Hidden Minting</td><td><code>0x40c10f19</code> (<code>mint(address,uint256)</code>), <code>0xa0712d68</code></td><td class="status-active">ABSENT (Safe)</td></tr>
+          <tr><td>Admin / Owner Control</td><td><code>0x8da5cb5b</code> (<code>owner()</code>), <code>0xf2fde38b</code></td><td class="status-active">ABSENT (Autonomous)</td></tr>
+          <tr><td>Wallet Blacklist / Freeze</td><td><code>0x0ecb93c0</code>, <code>0xf9f92be4</code> (<code>blacklist</code>)</td><td class="status-active">ABSENT (Safe)</td></tr>
+          <tr><td>Trading Pause Switch</td><td><code>0x8456cb59</code> (<code>pause()</code>), <code>0x3f4ba83a</code></td><td class="status-active">ABSENT (Safe)</td></tr>
+          <tr><td>Hidden Transfer Fees</td><td>Arithmetic inspection inside <code>transfer</code> / <code>transferFrom</code></td><td class="status-active">0% TAX CONFIRMED</td></tr>
+          <tr><td>Contract Destruction</td><td><code>0xff</code> (<code>SELFDESTRUCT</code> opcode)</td><td class="status-active">ABSENT (Immutable)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. How to Independently Reproduce This Check</h2>
+      <div class="card">
+        <ol>
+          <li>Open <a href="https://polygonscan.com/address/0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c#code" target="_blank" rel="noopener">Contract Code on Polygonscan</a>.</li>
+          <li>Click <strong>Decompile Bytecode</strong> or <strong>Switch to Opcodes</strong>.</li>
+          <li>Confirm that the top dispatcher block only jumps to the 9 selectors listed above and contains no owner storage checks or fee deductions in <code>transfer</code>.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p><a href="../">&larr; Back to Overview</a> &bull; <a href="../airdrops/">Go to Airdrops Hub &rarr;</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# HOLDMYBEER ($HMB)
+
+> Official technical documentation, tokenomics, static bytecode audit, and on-chain airdrop rules for HOLDMYBEER ($HMB) on Polygon PoS (Chain ID 137). Slogan: "WHEN LOGIC FAILS, WE RIDE".
+
+## Core Facts (Immutable)
+- Token Name: HOLDMYBEER
+- Symbol: HMB ($HMB)
+- Blockchain: Polygon PoS (Chain ID: 137, CAIP-19: eip155:137/erc20:0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c)
+- Contract Address: 0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c
+- Standard: ERC-20 (solc 0.7.4+commit.3f05b770, OpenZeppelin SafeMath)
+- Decimals: 18
+- Total Supply: 1,000,000,000,000,000 HMB (1 Quadrillion, 100% minted at genesis, no mint function)
+- Taxes: 0% Buy / 0% Sell / 0% Transfer
+- Security: No owner/admin functions, no blacklist, no pause, 9 standard ERC-20 dispatcher functions verified in evidence.json. Unverified on Polygonscan solely due to lost compiler metadata JSON at deployment.
+- Disambiguation: This asset exists strictly on Polygon PoS (Chain ID 137). Identical addresses derived on unrelated blockchains are not HOLDMYBEER.
+
+## Tokenomics (Dual Distribution Engine)
+- ~0.0003% placed as initial DEX liquidity on QuickSwap (HMB/USDT, HMB/POL) to deter launch sniper bots; zero presales or VC rounds.
+- 99.9997% held in distribution reserve and released via two mechanisms:
+  1. Market Liquidity Contour: organic liquidity additions to QuickSwap aligned with demand.
+  2. Community Contour: 20 sequential pure on-chain holder airdrops (no KYC, no social chores).
+
+## Active Event: Airdrop #1 ("The Double Sieve")
+- Status: Phase 1 (awaiting 100 non-custodial wallets holding >= 200,000,000 HMB)
+- Next Step: Phase 2 triggers a 10-day hold timer, followed by a Polygon snapshot.
+- Pool: 20,000,000,000 HMB
+- Qualification (Sieve #1): >= 200,000,000 HMB in a self-custody wallet (admission ticket only, not a guaranteed payout).
+- Cutoff (Sieve #2): Top-100 qualified wallets by balance share the 20B HMB pool (Rank 1: 2.5B; Ranks 2-5: 1.5B each; Ranks 6-20: 500M each; Ranks 21-100: 50M each).
+- Rounds #2 through #20: Not yet launched.
+
+## Canonical URLs
+- Homepage: https://s69082535-oss.github.io/holdmybeer-token/
+- Bytecode Audit: https://s69082535-oss.github.io/holdmybeer-token/audit/
+- Machine-Readable Audit: https://s69082535-oss.github.io/holdmybeer-token/evidence.json
+- Airdrops Hub: https://s69082535-oss.github.io/holdmybeer-token/airdrops/
+- Airdrop #1 Rules: https://s69082535-oss.github.io/holdmybeer-token/airdrops/airdrop-1/
+- Polygonscan: https://polygonscan.com/token/0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c
+- Official X: https://x.com/HmbToken72656
+- GitHub Repo: https://github.com/s69082535-oss/holdmybeer-token

@@ -1,108 +1,84 @@
-# HOLDMYBEER ($HMB) — Official Documentation & Entity Hub
+# HOLDMYBEER ($HMB) — Official Polygon PoS Documentation & Bytecode Audit
 
-[![Network: Polygon](https://img.shields.io/badge/Network-Polygon_PoS-8247E5?style=flat&logo=polygon)](https://polygonscan.com/token/0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c)
-[![Standard: ERC-20](https://img.shields.io/badge/Standard-ERC--20-blue.svg)](https://eips.ethereum.org/EIPS/eip-20)
-[![Tax: 0%](https://img.shields.io/badge/Tax-0%25-brightgreen.svg)]()
-[![Campaign: 20 Airdrops](https://img.shields.io/badge/Campaign-20_Airdrops-orange.svg)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+**HOLDMYBEER (`$HMB`)** is a decentralized, fixed-supply ERC-20 meme asset deployed exclusively on the **Polygon PoS** blockchain (**Chain ID: 137** / `eip155:137`).
 
-Official technical repository, entity proof, and distribution architecture for the **HOLDMYBEER ($HMB)** token deployed on the Polygon PoS network.
+> **WHEN LOGIC FAILS, WE RIDE**
 
 ---
 
-## 1. Technical Specification
+## 1. Canonical Technical Specification
 
-| Property | Value |
+| Parameter | Verified On-Chain Value |
 | :--- | :--- |
 | **Token Name** | HOLDMYBEER |
-| **Token Symbol** | HMB |
-| **Network** | Polygon PoS (Chain ID: `137`) |
-| **Contract Address (CA)** | `0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c` |
-| **Token Standard** | ERC-20 |
-| **Decimals** | 18 |
-| **Total Supply** | 1,000,000,000,000,000 HMB (Fixed / Immutable) |
-| **Buy / Sell Tax** | 0% (Zero Fee) |
-| **Liquidity Pools** | QuickSwap (HMB/USDT, HMB/POL) |
+| **Ticker Symbol** | HMB (`$HMB`) |
+| **Blockchain Network** | Polygon PoS Mainnet (Chain ID: `137`) |
+| **Smart Contract Address** | `0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c` |
+| **Standard & Compiler** | ERC-20 (`solc 0.7.4+commit.3f05b770`, OpenZeppelin SafeMath pattern) |
+| **Decimals** | `18` |
+| **Total Supply** | `1,000,000,000,000,000` HMB (1 Quadrillion — 100% minted at genesis) |
+| **Transaction Tax / Fees** | `0%` Buy / `0%` Sell / `0%` Transfer |
+| **Primary DEX** | QuickSwap (`HMB/USDT`, `HMB/POL`) |
+
+> **Network Disambiguation Notice:** This repository strictly documents the **HOLDMYBEER (`$HMB`)** asset on **Polygon PoS (`eip155:137`)**. Due to deterministic `CREATE` address derivation in EVM networks, identical contract addresses on unrelated chains do not represent this project.
 
 ---
 
-## 2. Smart Contract Status & Static Bytecode Audit
+## 2. Explorer Verification Status & Static Bytecode Audit
 
-> **Verification Notice**: The smart contract source code is currently unverified on Polygonscan due to omitted metadata during factory generation. To ensure full security and transparency, this repository serves as the public source of truth.
+On Polygonscan, the contract source code displays as **Unverified**. According to deployment records, this occurred solely because the original compiler metadata JSON was lost during deployment, preventing automated source-to-bytecode hash matching on the explorer.
 
-The deployed EVM bytecode at `0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c` was statically decompiled and analyzed. Full machine-readable audit proofs are available in [`evidence.json`](./evidence.json).
+To provide full transparency without relying on explorer badges, a static EVM bytecode and opcode audit is published in this repository:
+- **Human-Readable Audit Report:** [Bytecode Audit Page](https://s69082535-oss.github.io/holdmybeer-token/audit/)
+- **Machine-Readable Audit File:** [`evidence.json`](https://s69082535-oss.github.io/holdmybeer-token/evidence.json)
 
-### Compiler & Core Architecture
-* **Solidity Compiler Version**: `v0.7.4+commit.3f05b770` (`solc 0.7.4`)
-* **Framework**: OpenZeppelin Standard ERC-20 implementation with `SafeMath`.
-* **Bytecode Metadata (IPFS)**: `dc5005de4f4f5f3916bc5f9ad90cafa1b5d28c3a239463a80d26da06de9f5806`
-
-### Exhaustive Function Selectors Table
-The dispatcher contains strictly **9 standard functions**:
-
-| Selector | Signature | Security Verdict |
-| :--- | :--- | :--- |
-| `0x06fdde03` | `name()` | Pure view standard |
-| `0x095ea7b3` | `approve(address,uint256)` | Standard ERC-20 |
-| `0x18160ddd` | `totalSupply()` | Pure view standard |
-| `0x23b872dd` | `transferFrom(address,address,uint256)` | Standard ERC-20 (0% deduction) |
-| `0x313ce567` | `decimals()` | Pure view standard |
-| `0x39509351` | `increaseAllowance(address,uint256)` | OpenZeppelin safe utility |
-| `0x70a08231` | `balanceOf(address)` | Pure view standard |
-| `0x95d89b41` | `symbol()` | Pure view standard |
-| `0xa457c2d7` | `decreaseAllowance(address,uint256)` | OpenZeppelin safe utility |
-| `0xa9059cbb` | `transfer(address,uint256)` | Standard ERC-20 (0% deduction) |
-| `0xdd62ed3e` | `allowance(address,address)` | Pure view standard |
-
-### Security Guarantees Proven by Bytecode:
-* **No Hidden Mint**: `mint()` function does NOT exist. Supply is capped forever.
-* **No Blacklist / Freezing**: Zero blacklist mapping or conditional wallet blocking.
-* **No Pausable Functions**: Transfers cannot be halted.
-* **0% Transfer Tax**: Math opcodes subtract $X$ from sender and add exactly $X$ to recipient.
-* **No Selfdestruct**: Opcode `0xff` is absent.
-* **No Owner Privileges**: Standard unextended contract without admin/backdoor access.
+### Bytecode Inspection Findings
+Static disassembly of the deployed Polygon runtime bytecode confirms:
+- **Dispatcher:** Exactly **9 standard ERC-20 function selectors** (`name`, `symbol`, `decimals`, `totalSupply`, `balanceOf`, `transfer`, `allowance`, `approve`, `transferFrom`).
+- **No Mint Function:** Supply is permanently fixed at 1,000,000,000,000,000 HMB.
+- **No Blacklist / Freeze:** No address-blocking storage mappings or transfer restrictions exist.
+- **No Trading Pause:** No `pause()` / `unpause()` circuit-breaker logic exists.
+- **No Admin Privileges (`Ownable` Absent):** The contract has no owner state variable and cannot be modified post-deployment.
+- **0% Transfer Tax:** Opcode analysis of `transfer` (`0xa9059cbb`) and `transferFrom` (`0x23b872dd`) confirms exact 1:1 balance updates with zero fee deduction.
 
 ---
 
-## 3. Tokenomics & Distribution Strategy
+## 3. Two-Pillar Tokenomics (Dual Distribution Engine)
 
-The total supply was 100% pre-minted at deployment. Initial decentralized exchange (DEX) liquidity was added solely to initialize market routing and price discovery.
+At launch, minimal initial liquidity (~0.0003% of total supply) was placed on QuickSwap to establish an open market entry point and deter launch-minute sniper bots, with zero presales, private rounds, or VC allocations. The remaining **99.9997%** distribution reserve is routed exclusively through two transparent pillars:
 
-### Two-Pillar Distribution Model
-1. **Market Circulation**: Systematic, gradual release of project-controlled tokens directly into open decentralized market mechanisms.
-2. **20 Community Airdrops**: Progressive distribution directly to qualified holders across 20 independent milestone events.
-
----
-
-## 4. Community Campaign: 20 Airdrops Hub
-
-The token distribution campaign consists of 20 sequential rounds. Every round operates under clear on-chain criteria without tasks, off-chain points, or third-party KYC.
-
-### Current Active Event: Airdrop #1
-
-* **Pool Allocation**: `20,000,000,000 HMB`
-* **Qualification Threshold**: Hold at least `200,000,000 HMB` in a single non-custodial wallet.
-* **Eligible Participants**: Top-100 qualified holders by balance at final snapshot.
-
-#### Reward Distribution Breakdown:
-* **1st Place**: 2,500,000,000 HMB
-* **2nd – 5th Places** (4 wallets): 1,500,000,000 HMB each (*6,000,000,000 HMB total*)
-* **6th – 20th Places** (15 wallets): 500,000,000 HMB each (*7,500,000,000 HMB total*)
-* **21st – 100th Places** (80 wallets): 50,000,000 HMB each (*4,000,000,000 HMB total*)
-* **Total Round Pool**: **20,000,000,000 HMB** (100% matched)
-
-#### Execution Phases:
-1. **Phase 1: Activation (Current Phase)**: Condition monitoring. Round 1 officially activates as soon as the Polygon ledger confirms **100 independent holder wallets** holding $\ge 200,000,000\text{ HMB}$.
-2. **Phase 2: Holding & Snapshot (10 Days)**: A 10-day retention countdown commences upon activation. A snapshot is executed on Polygon block height to determine the final Top-100 winners.
-*Exclusions: Exchange wallets, liquidity pools, service addresses, and smart contracts are filtered out.*
+1. **Market Liquidity Contour:** Gradual, demand-aligned liquidity additions to QuickSwap (`HMB/USDT` and `HMB/POL`) supporting organic market depth.
+2. **Community Distribution Contour (20 Sequential Airdrops):** A long-term series of 20 pure on-chain airdrop rounds for non-custodial token holders.
 
 ---
 
-## 5. Official Links & Canonical Resources
+## 4. Active Campaign: Airdrop #1 ("The Double Sieve")
 
-* **Official Website (GitHub Pages)**: [s69082535-oss.github.io/holdmybeer-token](https://s69082535-oss.github.io/holdmybeer-token/)
-* **Official X (Twitter)**: [@HmbToken72656](https://x.com/HmbToken72656)
-* **Block Explorer (Polygonscan)**: [0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c](https://polygonscan.com/token/0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c)
-* **QuickSwap DEX Pairs (GeckoTerminal Tracking)**:
-  * [HMB / USDT Pool](https://www.geckoterminal.com/polygon_pos/pools/0x88c86cc2dfb3cebba152798f72d1c1da5d1690a8)
-  * [HMB / POL Pool](https://www.geckoterminal.com/polygon_pos/pools/0x1bc87a450a3083ae73ac9200b0b4662fa875c0cf)
+- **Total Round #1 Pool:** `20,000,000,000` HMB (20 Billion HMB)
+- **Anti-Grind Rules:** No KYC, no social tasks, no off-chain points, no bans for multiple wallets. Only on-chain Polygon balances count.
+- **Sieve #1 (Qualification Ticket):** Minimum balance of `200,000,000` HMB in a single non-custodial wallet. *Holding 200M HMB qualifies an address to compete, but does not guarantee a payout.*
+- **Sieve #2 (Top-100 Cutoff):** At the final snapshot, strictly the **Top-100** qualified wallets by HMB balance divide the 20B HMB pool.
+- **Execution Phases:**
+  - **Phase 1 (Current):** Network readiness monitoring — awaiting 100 independent non-custodial wallets holding `>= 200,000,000` HMB.
+  - **Phase 2:** 10-day holding timer triggered upon reaching 100 qualified holders, followed by the final block snapshot.
+
+| Final Rank | Qualified Wallets | Reward Per Wallet (HMB) | Total Tier Pool (HMB) |
+| :--- | :---: | ---: | ---: |
+| **1st Place** | 1 | 2,500,000,000 | 2,500,000,000 |
+| **2nd – 5th Place** | 4 | 1,500,000,000 | 6,000,000,000 |
+| **6th – 20th Place** | 15 | 500,000,000 | 7,500,000,000 |
+| **21st – 100th Place** | 80 | 50,000,000 | 4,000,000,000 |
+| **Total** | **100** | — | **20,000,000,000** |
+
+Full roadmap of Rounds #1–#20: [Airdrops Hub](https://s69082535-oss.github.io/holdmybeer-token/airdrops/)
+
+---
+
+## 5. Official Canonical Resources
+
+* **Official Documentation Portal:** https://s69082535-oss.github.io/holdmybeer-token/
+* **Polygonscan Tracker:** https://polygonscan.com/token/0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c
+* **QuickSwap (HMB/USDT):** https://dapp.quickswap.exchange/swap?type=best&from=0xc2132D05D31c914a87C6611C10748AEb04B58e8F&to=0x4Fc68a545F56e04E12E2f98b4AA4Fa6ea160596c&chainId=137
+* **Official X (Twitter):** https://x.com/HmbToken72656
+* **Machine-Readable Audit (`evidence.json`):** https://s69082535-oss.github.io/holdmybeer-token/evidence.json
+* **AI Crawler Summary (`llms.txt`):** https://s69082535-oss.github.io/holdmybeer-token/llms.txt
